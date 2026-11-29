@@ -76,6 +76,11 @@ export function getFormDataFromDOM(id) {
 export function constructSheetRow(mode, formData, itemData, factuurnummer, headers = []) {
     let rowValues = [];
     
+    // Voorkom dat Google Sheets (NL-locale) "2026.181" als getal 2.026.181 parset bij USER_ENTERED
+    const safeFactuurnummer = (factuurnummer && /^\d{4}\.\d{3}$/.test(String(factuurnummer).trim()))
+        ? `'${String(factuurnummer).trim()}`
+        : factuurnummer;
+
     // Helper om de index van een kolom te vinden via keywords
     const getIdx = (keywords) => headers.findIndex(h => keywords.some(kw => h.includes(kw)));
 
@@ -143,7 +148,7 @@ export function constructSheetRow(mode, formData, itemData, factuurnummer, heade
             const setVal = (keys, val) => { const i = getIdx(keys); if (i !== -1) rowValues[i] = val; };
 
             setVal(['datum', 'date'], formData.datum);
-            setVal(['factuur', 'nr', 'nummer'], factuurnummer);
+            setVal(['factuur', 'nr', 'nummer'], safeFactuurnummer);
             setVal(['omschrijving', 'beschrijving'], formData.omschrijving);
             setVal(['klant', 'relatie', 'naam', 'debiteur'], formData.leverancier);
             setVal(['totaal', 'bedrag incl', 'factuurbedrag', 'incl'], factuurBedrag);
@@ -154,7 +159,7 @@ export function constructSheetRow(mode, formData, itemData, factuurnummer, heade
             setVal(['omzet nul', 'omzet 0', 'vergoeding 0', 'excl 0'], omzetNul);
         } else {
             rowValues = [
-                formData.datum, factuurnummer, formData.omschrijving, formData.leverancier, factuurBedrag,
+                formData.datum, safeFactuurnummer, formData.omschrijving, formData.leverancier, factuurBedrag,
                 btwLaag, btwHoog, omzetLaag, omzetHoog, omzetNul,
                 "", "", ""
             ];
@@ -181,7 +186,7 @@ export function constructSheetRow(mode, formData, itemData, factuurnummer, heade
             const setVal = (keys, val) => { const i = getIdx(keys); if (i !== -1) rowValues[i] = val; };
 
             setVal(['datum', 'date'], formData.datum);
-            setVal(['factuur', 'nr', 'nummer'], factuurnummer);
+            setVal(['factuur', 'nr', 'nummer'], safeFactuurnummer);
             setVal(['omschrijving', 'beschrijving'], formData.omschrijving);
             setVal(['leverancier', 'naam leverancier', 'klant'], formData.leverancier);
             // 'factuurbedrag' catches the Dutch column name; more specific terms checked first
@@ -189,7 +194,7 @@ export function constructSheetRow(mode, formData, itemData, factuurnummer, heade
             setVal(['btw', 'voorbelasting'], btw);
             setVal(['vergoeding', 'excl', 'factuurbedrag excl'], vergoedingExcl);
         } else {
-            rowValues = [formData.datum, factuurnummer, formData.omschrijving, formData.leverancier, factuurBedrag, btw, vergoedingExcl];
+            rowValues = [formData.datum, safeFactuurnummer, formData.omschrijving, formData.leverancier, factuurBedrag, btw, vergoedingExcl];
         }
     }
 

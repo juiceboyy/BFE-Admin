@@ -123,7 +123,10 @@ export async function getMaxSequenceNumberForType(type, targetYear) {
 
                 const factVal = row[factuurIdx];
                 if (!factVal) continue;
-                const match = String(factVal).match(/(?:^|[^\d])(\d{2,4})[.-](\d+)/);
+                const normalizedFact = String(factVal).trim()
+                    .replace(/^(\d)\.(\d{3})[.-](\d+)$/, '$1$2.$3')
+                    .replace(/^(\d{4})(\d{3})$/, '$1.$2');
+                const match = normalizedFact.match(/(?:^|[^\d])(\d{2,4})[.-](\d+)/);
                 if (match) {
                     let matchedYear = parseInt(match[1], 10);
                     if (match[1].length === 2) {
