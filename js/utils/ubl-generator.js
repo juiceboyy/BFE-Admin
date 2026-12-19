@@ -92,7 +92,8 @@ export function buildPeppolUblXml(config) {
         items = [],
         pdfBase64 = '',
         pdfFileName = '',
-        note = ''
+        note = '',
+        isPaid = false
     } = config;
 
     const participant = normalizePeppolParticipant(clientInfo?.peppolId);
@@ -211,6 +212,15 @@ export function buildPeppolUblXml(config) {
         phone: ''
     });
 
+    const dueDateXml = isPaid ? '' : `  <cbc:DueDate>${escapeXml(dueDate)}</cbc:DueDate>\n`;
+    const paymentTermsNote = isPaid
+        ? 'Deze factuur is reeds betaald. U hoeft dit bedrag niet meer over te maken.'
+        : `Te betalen binnen ${dueDateDays} dagen na ontvangst factuur.`;
+    const prepaidXml = isPaid
+        ? `\n    <cbc:PrepaidAmount currencyID="EUR">${formatMoney(taxInclusiveTotal)}</cbc:PrepaidAmount>`
+        : '';
+    const payableAmount = isPaid ? '0.00' : formatMoney(taxInclusiveTotal);
+
     return `<?xml version="1.0" encoding="UTF-8"?>
 <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
          xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
@@ -219,8 +229,7 @@ export function buildPeppolUblXml(config) {
   <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
   <cbc:ID>${escapeXml(factuurNummer)}</cbc:ID>
   <cbc:IssueDate>${escapeXml(invoiceDate)}</cbc:IssueDate>
-  <cbc:DueDate>${escapeXml(dueDate)}</cbc:DueDate>
-  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+${dueDateXml}  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
 ${noteXml}  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
   <cbc:BuyerReference>${escapeXml(cleanBuyerRef)}</cbc:BuyerReference>
   <cac:OrderReference>
@@ -237,7 +246,7 @@ ${customerXml}
     </cac:PayeeFinancialAccount>
   </cac:PaymentMeans>
   <cac:PaymentTerms>
-    <cbc:Note>Te betalen binnen ${dueDateDays} dagen na ontvangst factuur.</cbc:Note>
+    <cbc:Note>${escapeXml(paymentTermsNote)}</cbc:Note>
   </cac:PaymentTerms>
   <cac:TaxTotal>
     <cbc:TaxAmount currencyID="EUR">${formatMoney(totalTaxAmount)}</cbc:TaxAmount>
@@ -246,8 +255,8 @@ ${taxSubtotalsXml}
   <cac:LegalMonetaryTotal>
     <cbc:LineExtensionAmount currencyID="EUR">${formatMoney(lineExtensionTotal)}</cbc:LineExtensionAmount>
     <cbc:TaxExclusiveAmount currencyID="EUR">${formatMoney(lineExtensionTotal)}</cbc:TaxExclusiveAmount>
-    <cbc:TaxInclusiveAmount currencyID="EUR">${formatMoney(taxInclusiveTotal)}</cbc:TaxInclusiveAmount>
-    <cbc:PayableAmount currencyID="EUR">${formatMoney(taxInclusiveTotal)}</cbc:PayableAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">${formatMoney(taxInclusiveTotal)}</cbc:TaxInclusiveAmount>${prepaidXml}
+    <cbc:PayableAmount currencyID="EUR">${payableAmount}</cbc:PayableAmount>
   </cac:LegalMonetaryTotal>
 ${linesXml}
 </Invoice>

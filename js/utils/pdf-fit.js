@@ -33,6 +33,7 @@ ${T('s1b')} { padding: 14mm !important; }
 ${T('s1b')} [data-pdf-part="header"] { margin-bottom: 22px !important; }
 ${T('s1b')} [data-pdf-part="address"] { margin-bottom: 18px !important; }
 ${T('s1b')} [data-pdf-part="title"] { margin-bottom: 20px !important; padding: 8px 0 !important; }
+${T('s1b')} [data-pdf-part="paid-banner"] { margin-top: 6px !important; padding: 4px 12px !important; }
 ${T('s1b')} [data-pdf-part="items-wrap"] { margin-bottom: 14px !important; padding-bottom: 8px !important; }
 ${T('s1b')} [data-pdf-part="summary-wrap"] { margin-top: 12px !important; margin-bottom: 12px !important; }
 ${T('s1b')} [data-pdf-part="amare"] { margin-top: 12px !important; margin-bottom: 12px !important; padding: 8px 12px !important; }
@@ -44,6 +45,7 @@ ${T('s1c')} { padding: 12mm !important; }
 ${T('s1c')} [data-pdf-part="header"] { margin-bottom: 14px !important; }
 ${T('s1c')} [data-pdf-part="address"] { margin-bottom: 12px !important; }
 ${T('s1c')} [data-pdf-part="title"] { margin-bottom: 14px !important; padding: 6px 0 !important; }
+${T('s1c')} [data-pdf-part="paid-banner"] { margin-top: 4px !important; padding: 3px 10px !important; }
 ${T('s1c')} [data-pdf-part="items-wrap"] { margin-bottom: 10px !important; padding-bottom: 6px !important; }
 ${T('s1c')} [data-pdf-part="summary-wrap"] { margin-top: 8px !important; margin-bottom: 8px !important; line-height: 1.45 !important; }
 ${T('s1c')} [data-pdf-part="amare"] { margin-top: 8px !important; margin-bottom: 8px !important; padding: 7px 10px !important; }
@@ -77,6 +79,8 @@ ${T('s2b')} [data-pdf-part="items-table"][data-table-type="manual"] td,
 ${T('s2b')} [data-pdf-part="items-table"][data-table-type="rent"] td,
 ${T('s2b')} [data-pdf-part="items-table"][data-table-type="offerte"] td { font-size: 11px !important; padding: 4px 0 !important; line-height: 1.3 !important; }
 ${T('s2b')} [data-pdf-part="summary-wrap"] { font-size: 12px !important; line-height: 1.35 !important; }
+${T('s2b')} [data-pdf-part="totals-paid-row"] td { padding: 5px 0 2px 0 !important; }
+${T('s2b')} [data-pdf-part="totals-due-row"] { font-size: 13px !important; }
 ${T('s2b')} [data-pdf-part="footer"] { font-size: 11.5px !important; line-height: 1.4 !important; }
 ${T('s2b')} [data-pdf-part="amare"],
 ${T('s2b')} [data-pdf-part="notes"],
@@ -97,6 +101,8 @@ ${T('s2c')} [data-pdf-part="summary-wrap"] { font-size: 11.5px !important; line-
 ${T('s2c')} [data-pdf-part="totals-table"] td { padding-bottom: 2px !important; }
 ${T('s2c')} [data-pdf-part="totals-grand"] { font-size: 13.5px !important; }
 ${T('s2c')} [data-pdf-part="totals-grand"] td { padding: 5px 0 !important; }
+${T('s2c')} [data-pdf-part="totals-paid-row"] td { padding: 4px 0 1px 0 !important; }
+${T('s2c')} [data-pdf-part="totals-due-row"] { font-size: 12px !important; }
 ${T('s2c')} [data-pdf-part="footer"] { font-size: 11px !important; line-height: 1.35 !important; }
 ${T('s2c')} [data-pdf-part="amare"],
 ${T('s2c')} [data-pdf-part="notes"],
@@ -118,6 +124,8 @@ ${T('s3a')} [data-pdf-part="invoice-date"] { font-size: 12px !important; }
 ${T('s3a')} [data-pdf-part="recipient-name"] { font-size: 13px !important; }
 ${T('s3a')} [data-pdf-part="title-heading"] { font-size: 17px !important; }
 ${T('s3a')} [data-pdf-part="title-sub"] { font-size: 11px !important; margin-top: 2px !important; }
+${T('s3a')} [data-pdf-part="paid-banner-title"] { font-size: 11px !important; }
+${T('s3a')} [data-pdf-part="paid-banner-sub"] { font-size: 10px !important; margin-top: 1px !important; }
 
 ${T('s3b')} [data-pdf-part="logo"] { width: 88px !important; }
 ${T('s3b')} [data-pdf-part="brand-title"] { font-size: 19px !important; margin-bottom: 4px !important; }
@@ -133,6 +141,8 @@ ${T('s3b')} [data-pdf-part="recipient-name"] { font-size: 12px !important; }
 ${T('s3b')} [data-pdf-part="title"] { margin-bottom: 10px !important; padding: 4px 0 !important; }
 ${T('s3b')} [data-pdf-part="title-heading"] { font-size: 15.5px !important; }
 ${T('s3b')} [data-pdf-part="title-sub"] { font-size: 10.5px !important; }
+${T('s3b')} [data-pdf-part="paid-banner-title"] { font-size: 10px !important; }
+${T('s3b')} [data-pdf-part="paid-banner-sub"] { font-size: 9.5px !important; }
 ${T('s3b')} [data-pdf-part="items-wrap"] { margin-bottom: 8px !important; padding-bottom: 4px !important; }
 ${T('s3b')} [data-pdf-part="summary-wrap"] { margin-top: 6px !important; margin-bottom: 6px !important; }
 ${T('s3b')} [data-pdf-part="footer"] { margin-top: 8px !important; padding-top: 6px !important; }
@@ -153,6 +163,9 @@ ${T('s4')} [data-pdf-part="recipient-name"] { font-size: calc(12px * var(--pdf-s
 ${T('s4')} [data-pdf-part="title"] { margin-bottom: calc(10px * var(--pdf-scale)) !important; padding: calc(4px * var(--pdf-scale)) 0 !important; }
 ${T('s4')} [data-pdf-part="title-heading"] { font-size: calc(15.5px * var(--pdf-scale)) !important; }
 ${T('s4')} [data-pdf-part="title-sub"] { font-size: calc(10.5px * var(--pdf-scale)) !important; margin-top: calc(2px * var(--pdf-scale)) !important; }
+${T('s4')} [data-pdf-part="paid-banner"] { margin-top: calc(4px * var(--pdf-scale)) !important; padding: calc(3px * var(--pdf-scale)) calc(10px * var(--pdf-scale)) !important; }
+${T('s4')} [data-pdf-part="paid-banner-title"] { font-size: calc(10px * var(--pdf-scale)) !important; }
+${T('s4')} [data-pdf-part="paid-banner-sub"] { font-size: calc(9.5px * var(--pdf-scale)) !important; }
 ${T('s4')} [data-pdf-part="items-wrap"] { margin-bottom: calc(8px * var(--pdf-scale)) !important; padding-bottom: calc(4px * var(--pdf-scale)) !important; }
 ${T('s4')} [data-pdf-part="items-table"][data-table-type="lesgeven"],
 ${T('s4')} [data-pdf-part="items-table"][data-table-type="lesgeven"] th,
@@ -168,6 +181,8 @@ ${T('s4')} [data-pdf-part="summary-wrap"] { margin-top: calc(6px * var(--pdf-sca
 ${T('s4')} [data-pdf-part="totals-table"] td { padding-bottom: calc(2px * var(--pdf-scale)) !important; }
 ${T('s4')} [data-pdf-part="totals-grand"] { font-size: calc(13.5px * var(--pdf-scale)) !important; }
 ${T('s4')} [data-pdf-part="totals-grand"] td { padding: calc(5px * var(--pdf-scale)) 0 !important; }
+${T('s4')} [data-pdf-part="totals-paid-row"] td { padding: calc(4px * var(--pdf-scale)) 0 calc(1px * var(--pdf-scale)) 0 !important; }
+${T('s4')} [data-pdf-part="totals-due-row"] { font-size: calc(12px * var(--pdf-scale)) !important; }
 ${T('s4')} [data-pdf-part="amare"],
 ${T('s4')} [data-pdf-part="notes"],
 ${T('s4')} [data-pdf-part="signature"],
