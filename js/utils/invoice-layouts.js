@@ -125,10 +125,14 @@ export function buildInvoiceDOM(config) {
         titleBlockHTML = isPaid ? `
             <div data-pdf-part="title" style="margin-bottom: 45px; text-align: center; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 12px 0;">
                 <h2 data-pdf-part="title-heading" style="font-size: 20px; font-weight: bold; margin: 0; letter-spacing: 0.5px;">Factuur ${factuurNummer}</h2>
-                <div data-pdf-part="paid-banner" style="display: block; width: 320px; margin: 10px auto 0 auto; padding: 7px 16px; border: 1.5px solid #047857; background-color: #ecfdf5; border-radius: 4px; text-align: center; color: #065f46;">
-                    <p data-pdf-part="paid-banner-title" style="margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; line-height: 1.3; color: #065f46;">VOLDAAN - REEDS BETAALD</p>
-                    <p data-pdf-part="paid-banner-sub" style="margin: 2px 0 0 0; font-size: 11px; font-weight: 500; line-height: 1.3; color: #065f46;">U hoeft dit bedrag niet meer over te maken</p>
-                </div>
+                <table data-pdf-part="paid-status" style="margin: 10px auto 0 auto; border-collapse: collapse;">
+                    <tr>
+                        <td data-pdf-part="paid-status-cell" style="padding: 7px 20px; border: 1px solid #047857; background-color: #ecfdf5; text-align: center; color: #065f46; line-height: 1.4;">
+                            <span data-pdf-part="paid-status-title" style="font-size: 13px; font-weight: bold; color: #065f46;">VOLDAAN - REEDS BETAALD</span><br>
+                            <span data-pdf-part="paid-status-sub" style="font-size: 11px; font-weight: normal; color: #065f46;">U hoeft dit bedrag niet meer over te maken</span>
+                        </td>
+                    </tr>
+                </table>
             </div>
         ` : `
             <div data-pdf-part="title" style="margin-bottom: 45px; text-align: center; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 12px 0;">
