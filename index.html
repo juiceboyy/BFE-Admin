@@ -517,6 +517,14 @@
                     </div>
                 </div>
 
+                <div class="mt-4">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="manual-already-paid"
+                            class="w-4 h-4 rounded border-gray-300 text-emerald-700 focus:ring-emerald-500">
+                        <span class="text-sm font-medium text-gray-800">Factuur is al betaald (vermeld als voldaan op de factuur)</span>
+                    </label>
+                </div>
+
                 <!-- Custom Items Section -->
                 <div class="mt-8 space-y-4">
                     <div class="flex justify-between items-center">
@@ -566,6 +574,10 @@
                         <div class="flex justify-between w-64 text-base font-semibold text-gray-900 pt-1 border-t border-dashed border-gray-200">
                             <span>Totaal incl. BTW:</span>
                             <span id="manual-summary-total">€ 0,00</span>
+                        </div>
+                        <div id="manual-paid-summary-row" class="flex justify-between w-64 text-sm font-medium text-emerald-700 pt-1 hidden">
+                            <span>Nog te voldoen (reeds betaald):</span>
+                            <span>€ 0,00</span>
                         </div>
                     </div>
                     

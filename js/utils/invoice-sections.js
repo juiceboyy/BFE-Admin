@@ -118,7 +118,8 @@ export function renderRentSection(items, totals) {
     return { itemsHTML, totalsHTML };
 }
 
-export function renderManualSection(items, totals) {
+export function renderManualSection(items, totals, options = {}) {
+    const isPaid = Boolean(options.isPaid);
     const tableRowsHTML = items.map(item => {
         let rateText = '';
         if (typeof item.btwRate === 'number' || !isNaN(parseFloat(item.btwRate))) {
@@ -190,6 +191,17 @@ export function renderManualSection(items, totals) {
         `;
     }
 
+    const paidRowsHTML = isPaid ? `
+            <tr data-pdf-part="totals-paid-row" style="color: #065f46; font-weight: 600;">
+                <td style="padding: 8px 0 3px 0;">Reeds betaald</td>
+                <td style="text-align: right; padding: 8px 0 3px 0; white-space: nowrap;">- € ${formatDutchBedrag(totals.total)}</td>
+            </tr>
+            <tr data-pdf-part="totals-due-row" style="color: #065f46; font-size: 14px; font-weight: 700;">
+                <td style="padding: 2px 0 0 0;">Nog te voldoen</td>
+                <td style="text-align: right; padding: 2px 0 0 0; white-space: nowrap;">€ 0,00</td>
+            </tr>
+    ` : '';
+
     const totalsHTML = `
         <table data-pdf-part="totals-table" style="width: 100%; border-collapse: collapse;">
             <tr>
@@ -201,6 +213,7 @@ export function renderManualSection(items, totals) {
                 <td style="padding: 8px 0;">Totaal incl. BTW</td>
                 <td style="text-align: right; padding: 8px 0; white-space: nowrap;">€ ${formatDutchBedrag(totals.total)}</td>
             </tr>
+            ${paidRowsHTML}
         </table>
     `;
 

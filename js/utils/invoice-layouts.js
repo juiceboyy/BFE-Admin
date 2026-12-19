@@ -37,6 +37,7 @@ export function buildInvoiceDOM(config) {
         items, // for lesgeven: { week, datum, lokatie, activiteit, instrument, uren, tarief }; for rent: { desc, amount }; for manual: { desc, amount, btwRate }
         totals // for lesgeven: { subtotal, travelDays, travelDistance, travelRate, travelAmount, total }; for rent: { subtotal, btwAmount, total }; for manual: { subtotal, btwBreakdown, total }
     } = config;
+    const isPaid = Boolean(config.isPaid) && type !== 'offerte';
 
     const el = document.createElement('div');
     el.dataset.pdfPart = 'page';
@@ -76,7 +77,7 @@ export function buildInvoiceDOM(config) {
     } else if (type === 'rent') {
         ({ itemsHTML, totalsHTML } = renderRentSection(items, totals));
     } else if (type === 'manual') {
-        ({ itemsHTML, totalsHTML } = renderManualSection(items, totals));
+        ({ itemsHTML, totalsHTML } = renderManualSection(items, totals, { isPaid }));
     } else if (type === 'offerte') {
         ({ itemsHTML, totalsHTML, notesHTML, signatureHTML } = renderOfferteSection(items, totals, config.meta || {}));
     }
@@ -121,14 +122,35 @@ export function buildInvoiceDOM(config) {
             </div>
         `;
     } else {
-        titleBlockHTML = `
+        titleBlockHTML = isPaid ? `
+            <div data-pdf-part="title" style="margin-bottom: 45px; text-align: center; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 12px 0;">
+                <h2 data-pdf-part="title-heading" style="font-size: 20px; font-weight: bold; margin: 0; letter-spacing: 0.5px;">Factuur ${factuurNummer}</h2>
+                <table data-pdf-part="paid-status" style="margin: 10px auto 0 auto; border-collapse: collapse;">
+                    <tr>
+                        <td data-pdf-part="paid-status-cell" style="padding: 7px 20px; border: 1px solid #047857; background-color: #ecfdf5; text-align: center; color: #065f46; line-height: 1.4;">
+                            <span data-pdf-part="paid-status-title" style="font-size: 13px; font-weight: bold; color: #065f46;">VOLDAAN - REEDS BETAALD</span><br>
+                            <span data-pdf-part="paid-status-sub" style="font-size: 11px; font-weight: normal; color: #065f46;">U hoeft dit bedrag niet meer over te maken</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        ` : `
             <div data-pdf-part="title" style="margin-bottom: 45px; text-align: center; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 12px 0;">
                 <h2 data-pdf-part="title-heading" style="font-size: 20px; font-weight: bold; margin: 0; letter-spacing: 0.5px;">Factuur ${factuurNummer}</h2>
                 <p data-pdf-part="title-sub" style="margin: 4px 0 0 0; font-size: 12px; color: #333;">Gelieve bij betaling dit nummer te vermelden</p>
             </div>
         `;
 
-        footerHTML = `
+        footerHTML = isPaid ? `
+            <div data-pdf-part="footer" style="margin-top: ${footerMarginTop}; font-size: 12.5px; line-height: 1.5; border-left: 3px solid #047857; background-color: #ecfdf5; padding: 11px 14px; border-radius: 4px; color: #065f46;">
+                <p style="margin: 0; font-weight: 700; color: #065f46;">
+                    Deze factuur is reeds betaald.
+                </p>
+                <p style="margin: 3px 0 0 0; color: #065f46;">
+                    U hoeft dit bedrag niet meer over te maken. Deze factuur dient uitsluitend voor uw administratie.
+                </p>
+            </div>
+        ` : `
             <div data-pdf-part="footer" style="margin-top: ${footerMarginTop}; font-size: 12.5px; line-height: 1.5; border-top: 1px solid #eee; padding-top: 15px;">
                 <p style="margin: 0; color: #111;">
                     Betalingswijze: per bank IBAN <strong>NL47INGB0005023386</strong> tnv <strong>Ronald van Holst te Zoetermeer</strong>, ovv factuurnummer.

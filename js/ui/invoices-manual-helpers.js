@@ -64,6 +64,17 @@ export function getCurrentManualClientInfo() {
 }
 
 /**
+ * Shows or hides the paid summary row based on the 'already paid' checkbox.
+ */
+export function syncManualPaidSummary() {
+    const isPaid = Boolean(document.getElementById('manual-already-paid')?.checked);
+    const paidRow = document.getElementById('manual-paid-summary-row');
+    if (paidRow) {
+        paidRow.classList.toggle('hidden', !isPaid);
+    }
+}
+
+/**
  * Recalculates and renders VAT and subtotal/total figures for manual invoice items.
  * @param {Array<{desc: string, amount: number, btwRate: number|string}>} manualItems
  */
@@ -125,6 +136,8 @@ export function recalculateManualTotals(manualItems) {
 
     const totalEl = document.getElementById('manual-summary-total');
     if (totalEl) totalEl.innerText = formatEur(total);
+
+    syncManualPaidSummary();
 }
 
 /**

@@ -25,6 +25,7 @@ export async function submitManualInvoice(manualItems, onSuccess) {
     } = clientInfo;
     const invoiceDateVal = document.getElementById('manual-invoice-date')?.value;
     const bookingDesc = document.getElementById('manual-booking-desc')?.value.trim();
+    const isPaid = Boolean(document.getElementById('manual-already-paid')?.checked);
 
     if (!accessToken) {
         alert("Niet ingelogd met Google. Klik eerst op \"Sync Drive\" bovenaan.");
@@ -111,6 +112,7 @@ export async function submitManualInvoice(manualItems, onSuccess) {
             type: 'manual',
             factuurNummer,
             invoiceDate: invoiceDateVal,
+            isPaid,
             clientInfo: {
                 name: clientName,
                 attention: clientAttention,
@@ -171,7 +173,8 @@ export async function submitManualInvoice(manualItems, onSuccess) {
                 items: validItems,
                 pdfBase64,
                 pdfFileName: `${pdfFileName}.pdf`,
-                note: isAmareInvoice(clientInfo) ? AMARE_DECLARATION_TEXT : ''
+                note: isAmareInvoice(clientInfo) ? AMARE_DECLARATION_TEXT : '',
+                isPaid
             });
 
             downloadUblXml(ublXml, pdfFileName);

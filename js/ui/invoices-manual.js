@@ -8,6 +8,7 @@ import {
     isAmareOpenMicDescription,
     getCurrentManualClientInfo,
     recalculateManualTotals,
+    syncManualPaidSummary,
     saveManualClientFlow,
     deleteManualClientFlow
 } from './invoices-manual-helpers.js';
@@ -97,8 +98,12 @@ export function initManualInvoices() {
         isOmschrijvingManuallyEdited = (bookingDescInput.value.trim() !== '');
     });
 
+    const alreadyPaidCheckbox = document.getElementById('manual-already-paid');
+    alreadyPaidCheckbox?.addEventListener('change', syncManualPaidSummary);
+
     initPeppolManualUI();
     renderItemsTable();
+    syncManualPaidSummary();
 }
 
 /**
@@ -267,6 +272,8 @@ function resetManualInvoiceForm() {
     if (document.getElementById('manual-client-attention')) document.getElementById('manual-client-attention').value = '';
     if (document.getElementById('manual-client-address')) document.getElementById('manual-client-address').value = '';
     if (document.getElementById('manual-client-city')) document.getElementById('manual-client-city').value = '';
+    const paidCheckbox = document.getElementById('manual-already-paid');
+    if (paidCheckbox) paidCheckbox.checked = false;
     resetPeppolManualUI();
     clientAutocomplete?.refreshDeleteState();
 
